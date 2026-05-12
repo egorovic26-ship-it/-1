@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Creative Studio | Фото · Текст · Песни · Видео</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #fef9f2 0%, #f6f0e7 100%);
+      color: #1e1a17;
+      line-height: 1.4;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* glassmorphism & card style */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.6);
+      transition: all 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 40px -16px rgba(0, 0, 0, 0.15);
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    /* header */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #D96C2B, #B74B1A);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      background: none;
+      color: #3b2a23;
+      font-weight: 500;
+    }
+
+    .nav-email {
+      background: #ffffffcc;
+      padding: 0.6rem 1.4rem;
+      border-radius: 60px;
+      font-weight: 500;
+      transition: 0.2s;
+      backdrop-filter: blur(4px);
+      font-size: 0.9rem;
+      border: 1px solid #ffd9bf;
+    }
+
+    .nav-email i {
+      margin-right: 8px;
+      color: #D96C2B;
+    }
+
+    .nav-email:hover {
+      background: white;
+      border-color: #D96C2B;
+      transform: scale(1.02);
+    }
+
+    /* hero */
+    .hero {
+      padding: 3rem 0 2.5rem 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(125deg, #3b2a23, #b9531f);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-top: 1rem;
+      opacity: 0.8;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* services grid */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 2rem 0 1.8rem 0;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: #D96C2B;
+      border-radius: 4px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 3rem;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 1.8rem 1.2rem;
+      text-align: center;
+      transition: all 0.2s;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    .service-card i {
+      font-size: 2.8rem;
+      color: #D96C2B;
+      margin-bottom: 1rem;
+    }
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .service-card p {
+      color: #5b4b3f;
+      font-size: 0.9rem;
+    }
+
+    /* double column layout for calculator + booking */
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.2rem;
+      margin: 2rem 0 2rem 0;
+    }
+
+    /* reviews section */
+    .reviews-section {
+      margin: 3rem 0 2rem;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .review-list {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 1.8rem;
+      padding: 1.5rem;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .review-card {
+      background: white;
+      border-radius: 1.2rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      border: 1px solid #f0e3d8;
+    }
+    .review-card strong {
+      color: #D96C2B;
+    }
+    .stars {
+      color: #f5b342;
+      letter-spacing: 2px;
+      margin: 6px 0;
+    }
+    .review-text {
+      font-size: 0.9rem;
+      color: #3b2a23;
+      line-height: 1.4;
+    }
+    .review-date {
+      font-size: 0.7rem;
+      color: #9b7e68;
+      margin-top: 6px;
+    }
+    .add-review {
+      background: rgba(255, 248, 240, 0.8);
+      backdrop-filter: blur(8px);
+      border-radius: 1.8rem;
+      padding: 1.5rem;
+    }
+    .rating-select {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0 15px;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+    .rating-star {
+      color: #ddd;
+      transition: 0.1s;
+    }
+    .rating-star.active {
+      color: #f5b342;
+    }
+    .rating-star:hover {
+      transform: scale(1.1);
+    }
+    .avg-rating {
+      margin-bottom: 15px;
+      font-weight: 600;
+      background: #ebdfd3;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 860px) {
+      .two-columns, .reviews-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .container {
+        padding: 0 1.5rem;
+      }
+    }
+
+    .calc-box, .booking-box, .add-review, .review-list {
+      padding: 1.8rem 1.8rem 2rem 1.8rem;
+      border-radius: 2rem;
+      background: rgba(255,248,240,0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,215,185,0.6);
+      transition: 0.2s;
+    }
+
+    .calc-box h2, .booking-box h2, .add-review h3, .review-list h3 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .input-group {
+      margin-bottom: 1.4rem;
+    }
+
+    .input-group label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #3b2a23;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 1.2rem;
+      border: 1px solid #eedbcb;
+      background: white;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: #D96C2B;
+      box-shadow: 0 0 0 3px rgba(217,108,43,0.2);
+    }
+
+    .price-display {
+      background: #2d241f;
+      color: #ffefdd;
+      padding: 1rem;
+      border-radius: 1.4rem;
+      text-align: center;
+      margin: 1.2rem 0 0.8rem;
+    }
+    .price-display span {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #FDB27B;
+    }
+
+    .btn {
+      background: #D96C2B;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.6rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 1rem;
+      width: 100%;
+      margin-top: 0.6rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+    .btn:hover {
+      background: #bd551f;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 18px rgba(185,79,31,0.25);
+    }
+
+    .success-msg {
+      margin-top: 1rem;
+      background: #e7f3e8;
+      color: #1f6d2f;
+      padding: 0.8rem;
+      border-radius: 1.2rem;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .footer {
+      margin-top: 4rem;
+      text-align: center;
+      padding: 2rem 0 2.5rem;
+      border-top: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .email-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: #ffffffd9;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      color: #3b2a23;
+      text-decoration: none;
+      margin: 0.8rem 0;
+      backdrop-filter: blur(4px);
+      transition: 0.2s;
+      border: 1px solid #ffcdad;
+    }
+    .email-link i {
+      font-size: 1.3rem;
+      color: #D96C2B;
+    }
+    .email-link:hover {
+      background: white;
+      border-color: #D96C2B;
+      transform: scale(1.02);
+    }
+
+    .footer small {
+      display: block;
+      margin-top: 1rem;
+      opacity: 0.6;
+      font-size: 0.75rem;
+    }
+
+    .dynamic-hint {
+      font-size: 0.75rem;
+      color: #9b7c64;
+      margin-top: 0.3rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- navbar -->
+  <div class="navbar">
+    <div class="logo">CREATIVE<span>HUB</span></div>
+    <a href="mailto:egorovic26@gmail.com" class="nav-email"><i class="fas fa-envelope"></i> egorovic26@gmail.com</a>
+  </div>
+
+  <!-- hero -->
+  <div class="hero">
+    <h1>Преобразим идеи в искусство</h1>
+    <p>Редактирование фото · создание текстов · авторские песни · короткие видео под ключ</p>
+  </div>
+
+  <!-- услуги карточки -->
+  <div>
+    <div class="section-title">Наши направления</div>
+    <div class="services-grid">
+      <div class="service-card"><i class="fas fa-camera-retro"></i><h3>Фото</h3><p>Ретушь, цветокоррекция, профессиональная обработка</p></div>
+      <div class="service-card"><i class="fas fa-pen-fancy"></i><h3>Тексты</h3><p>Статьи, посты, копирайтинг, сценарии — любой жанр</p></div>
+      <div class="service-card"><i class="fas fa-music"></i><h3>Песни</h3><p>Создание текстов, аранжировка, запись голоса</p></div>
+      <div class="service-card"><i class="fas fa-video"></i><h3>Видео</h3><p>Короткие ролики, Reels, монтаж, эффекты</p></div>
+    </div>
+  </div>
+
+  <!-- Калькулятор + форма записи (2 колонки) -->
+  <div class="two-columns">
+    <!-- КАЛЬКУЛЯТОР СТОИМОСТИ (в рублях, фото 50₽) -->
+    <div class="calc-box glass-card">
+      <h2><i class="fas fa-calculator" style="color:#D96C2B"></i> Калькулятор услуг</h2>
+      <div class="input-group">
+        <label><i class="fas fa-tag"></i> Тип услуги</label>
+        <select id="serviceType">
+          <option value="photo">📸 Редактирование фото</option>
+          <option value="text">✍️ Создание текстов</option>
+          <option value="song">🎵 Создание песен</option>
+          <option value="video">🎬 Короткие видео</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label id="quantityLabel">Количество фото</label>
+        <input type="number" id="quantityInput" value="1" step="1" min="1">
+        <div class="dynamic-hint" id="unitHint">1 фото = 50 ₽</div>
+      </div>
+      <div class="price-display">
+        💰 ИТОГО: <span id="totalPrice">50.00</span> ₽
+      </div>
+      <button class="btn" id="recalcBtn" style="background:#2d241f; margin-top:0.2rem;"><i class="fas fa-sync-alt"></i> Пересчитать</button>
+      <div style="font-size:0.75rem; margin-top: 1rem; text-align:center; opacity:0.6;">* Цены указаны в рублях, итоговая стоимость обсуждается</div>
+    </div>
+
+    <!-- ЗАПИСЬ КЛИЕНТОВ / ОНЛАЙН-ЗАЯВКА -->
+    <div class="booking-box glass-card">
+      <h2><i class="fas fa-calendar-check"></i> Запись клиентов</h2>
+      <form id="bookingForm">
+        <div class="input-group">
+          <label>Ваше имя <span style="color:#D96C2B">*</span></label>
+          <input type="text" id="clientName" placeholder="Анна Иванова" required>
+        </div>
+        <div class="input-group">
+          <label>Email <span style="color:#D96C2B">*</span></label>
+          <input type="email" id="clientEmail" placeholder="hello@example.com" required>
+        </div>
+        <div class="input-group">
+          <label>Телефон (необязательно)</label>
+          <input type="tel" id="clientPhone" placeholder="+7 999 123-45-67">
+        </div>
+        <div class="input-group">
+          <label>Интересующая услуга</label>
+          <select id="serviceSelect">
+            <option value="Фоторедактирование">Редактирование фото</option>
+            <option value="Создание текстов">Создание текстов</option>
+            <option value="Создание песен">Создание песен</option>
+            <option value="Короткие видео">Короткие видео</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Детали / пожелания</label>
+          <textarea rows="3" id="projectDesc" placeholder="Опишите, что нужно сделать: количество фото, стиль текста, длительность видео..."></textarea>
+        </div>
+        <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Отправить заявку</button>
+        <div id="formFeedback"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- НОВЫЙ БЛОК: ОТЗЫВЫ С ОЦЕНКОЙ РЕЙТИНГА -->
+  <div class="reviews-section">
+    <div class="section-title">Отзывы клиентов</div>
+    <div class="reviews-grid">
+      <!-- список отзывов -->
+      <div class="review-list">
+        <h3><i class="fas fa-star" style="color:#f5b342"></i> Что о нас говорят</h3>
+        <div id="reviewsContainer">
+          <!-- динамически подгружаемые отзывы -->
+          <div style="color:#9b7c64; text-align:center; padding:1rem;">Загрузка отзывов...</div>
+        </div>
+        <div id="avgRatingDisplay" class="avg-rating" style="margin-top: 12px; display: inline-block;">⭐ Средний рейтинг: --</div>
+      </div>
+
+      <!-- форма добавления отзыва -->
+      <div class="add-review">
+        <h3><i class="fas fa-pen-alt"></i> Оставить отзыв</h3>
+        <div class="input-group">
+          <label>Ваше имя</label>
+          <input type="text" id="reviewerName" placeholder="Алексей">
+        </div>
+        <div class="input-group">
+          <label>Оценка</label>
+          <div class="rating-select" id="ratingStars">
+            <i class="fas fa-star rating-star" data-rating="1"></i>
+            <i class="fas fa-star rating-star" data-rating="2"></i>
+            <i class="fas fa-star rating-star" data-rating="3"></i>
+            <i class="fas fa-star rating-star" data-rating="4"></i>
+            <i class="fas fa-star rating-star" data-rating="5"></i>
+          </div>
+          <input type="hidden" id="selectedRating" value="5">
+        </div>
+        <div class="input-group">
+          <label>Ваш отзыв</label>
+          <textarea id="reviewText" rows="3" placeholder="Поделитесь впечатлениями о работе студии..."></textarea>
+        </div>
+        <button class="btn" id="submitReviewBtn"><i class="fas fa-comment-dots"></i> Опубликовать отзыв</button>
+        <div id="reviewFeedback" style="margin-top: 0.8rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ссылка на почту и футер -->
+  <div class="footer">
+    <a href="mailto:egorovic26@gmail.com" class="email-link">
+      <i class="fas fa-envelope-open-text"></i> Написать напрямую: egorovic26@gmail.com
+    </a>
+    <small>© CREATIVEHUB — фото, текст, музыка, видео. Свяжитесь для воплощения любых идей.</small>
+  </div>
+</div>
+
+<script>
+  // ---------- КАЛЬКУЛЯТОР (цены в рублях, фото 50₽) ----------
+  const rates = {
+    photo: { pricePerUnit: 50,   unitName: 'фото', label: 'Количество фото', min: 1, max: 150, step: 1, hint: '1 фото = 50 ₽' },
+    text:  { pricePerUnit: 4,    unitName: 'слово', label: 'Количество слов', min: 10, max: 5000, step: 10, hint: '1 слово = 4 ₽ (пример: 500 слов = 2000 ₽)' },
+    song:  { pricePerUnit: 3500, unitName: 'минута', label: 'Длительность (минуты)', min: 0.5, max: 10, step: 0.5, hint: '1 минута = 3500 ₽ (уникальная мелодия)' },
+    video: { pricePerUnit: 150,  unitName: 'секунда', label: 'Длительность (секунды)', min: 5, max: 180, step: 1, hint: '1 секунда = 150 ₽ (готовый ролик 30с = 4500 ₽)' }
+  };
+
+  const serviceSelect = document.getElementById('serviceType');
+  const quantityInput = document.getElementById('quantityInput');
+  const quantityLabel = document.getElementById('quantityLabel');
+  const unitHintSpan = document.getElementById('unitHint');
+  const totalSpan = document.getElementById('totalPrice');
+
+  function updateCalculatorUI() {
+    const service = serviceSelect.value;
+    const cfg = rates[service];
+    quantityLabel.innerText = cfg.label;
+    unitHintSpan.innerText = cfg.hint;
+    let currentVal = parseFloat(quantityInput.value);
+    if (isNaN(currentVal)) currentVal = cfg.min;
+    currentVal = Math.min(cfg.max, Math.max(cfg.min, currentVal));
+    if (cfg.step && cfg.step !== 1 && cfg.step !== 0.5) {
+      // ничего
+    }
+    if (cfg.step === 1) currentVal = Math.floor(currentVal);
+    if (cfg.step === 0.5) currentVal = Math.round(currentVal / 0.5) * 0.5;
+    quantityInput.value = currentVal;
+    quantityInput.min = cfg.min;
+    quantityInput.max = cfg.max;
+    quantityInput.step = cfg.step;
+    computePrice();
+  }
+
+  function computePrice() {
+    const service = serviceSelect.value;
+    const cfg = rates[service];
+    let qty = parseFloat(quantityInput.value);
+    if (isNaN(qty)) qty = cfg.min;
+    qty = Math.min(cfg.max, Math.max(cfg.min, qty));
+    let total = qty * cfg.pricePerUnit;
+    total = Math.round(total * 100) / 100;
+    totalSpan.innerText = total.toFixed(0);
+    if (parseFloat(quantityInput.value) !== qty) quantityInput.value = qty;
+  }
+
+  function handleQuantityChange() {
+    let raw = parseFloat(quantityInput.value);
+    const service = serviceSelect.value;
+    const cfg = rates[service];
+    if (isNaN(raw)) raw = cfg.min;
+    let clamped = Math.min(cfg.max, Math.max(cfg.min, raw));
+    if (cfg.step === 1) clamped = Math.floor(clamped);
+    else if (cfg.step === 0.5) clamped = Math.round(clamped / 0.5) * 0.5;
+    quantityInput.value = clamped;
+    computePrice();
+  }
+
+  serviceSelect.addEventListener('change', updateCalculatorUI);
+  quantityInput.addEventListener('input', handleQuantityChange);
+  document.getElementById('recalcBtn').addEventListener('click', computePrice);
+  updateCalculatorUI();
+
+  // ---------- ФОРМА ЗАПИСИ КЛИЕНТОВ ----------
+  const bookingForm = document.getElementById('bookingForm');
+  const feedbackDiv = document.getElementById('formFeedback');
+  bookingForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('clientName').value.trim();
+    const email = document.getElementById('clientEmail').value.trim();
+    const phone = document.getElementById('clientPhone').value.trim();
+    const service = document.getElementById('serviceSelect').value;
+    const details = document.getElementById('projectDesc').value.trim();
+    if (!name) { showBookingFeedback('❌ Укажите имя', 'error'); return; }
+    if (!email || !email.includes('@')) { showBookingFeedback('❌ Введите корректный email', 'error'); return; }
+    const requestData = { name, email, phone, service, details, timestamp: new Date().toLocaleString() };
+    let storedLeads = localStorage.getItem('creativeStudioLeads');
+    let leadsArray = storedLeads ? JSON.parse(storedLeads) : [];
+    leadsArray.push(requestData);
+    localStorage.setItem('creativeStudioLeads', JSON.stringify(leadsArray));
+    document.getElementById('clientName').value = '';
+    document.getElementById('clientEmail').value = '';
+    document.getElementById('clientPhone').value = '';
+    document.getElementById('projectDesc').value = '';
+    showBookingFeedback('✅ Спасибо! Заявка принята. Свяжемся с вами в ближайшее время.', 'success');
+    setTimeout(() => feedbackDiv.innerHTML = '', 4000);
+  });
+  function showBookingFeedback(msg, type) {
+    feedbackDiv.innerHTML = `<div class="success-msg" style="background:${type === 'error' ? '#ffe6e5' : '#e2f3e4'}; color:${type === 'error' ? '#b13a2e' : '#1f6d2f'}">${msg}</div>`;
+    if (type === 'error') setTimeout(() => { if (feedbackDiv.innerHTML.includes(msg)) feedbackDiv.innerHTML = ''; }, 4000);
+  }
+
+  // ---------- ОТЗЫВЫ С ОЦЕНКОЙ РЕЙТИНГА (LOCALSTORAGE) ----------
+  let reviews = [];
+
+  function loadReviewsFromStorage() {
+    const stored = localStorage.getItem('creativeReviews');
+    if (stored) {
+      reviews = JSON.parse(stored);
+    } else {
+      // демо-отзывы
+      reviews = [
+        { name: 'Екатерина', rating: 5, text: 'Отличная обработка фото, всё стильно и быстро!', date: '2025-04-10' },
+        { name: 'Дмитрий', rating: 4, text: 'Заказал песню, получил качественный трек. Немного подправили по моим правкам.', date: '2025-04-05' },
+        { name: 'Алина', rating: 5, text: 'Креативные тексты для соцсетей, очень довольна!', date: '2025-04-01' }
+      ];
+      saveReviewsToStorage();
+    }
+    renderReviews();
+  }
+
+  function saveReviewsToStorage() {
+    localStorage.setItem('creativeReviews', JSON.stringify(reviews));
+  }
+
+  function renderReviews() {
+    const container = document.getElementById('reviewsContainer');
+    if (!container) return;
+    if (reviews.length === 0) {
+      container.innerHTML = '<div style="text-align:center; padding:1rem; color:#9b7c64;">Пока нет отзывов. Будьте первым!</div>';
+      document.getElementById('avgRatingDisplay').innerHTML = '⭐ Средний рейтинг: --';
+      return;
+    }
+    let html = '';
+    let sumRating = 0;
+    reviews.forEach(rev => {
+      sumRating += rev.rating;
+      const stars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
+      html += `
+        <div class="review-card">
+          <strong>${escapeHtml(rev.name)}</strong>
+          <div class="stars">${stars}</div>
+          <div class="review-text">${escapeHtml(rev.text)}</div>
+          <div class="review-date">${rev.date || 'недавно'}</div>
+        </div>
+      `;
+    });
+    const avg = (sumRating / reviews.length).toFixed(1);
+    document.getElementById('avgRatingDisplay').innerHTML = `⭐ Средний рейтинг: ${avg} (${reviews.length} ${reviews.length === 1 ? 'отзыв' : 'отзыва'})`;
+    container.innerHTML = html;
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+      return c;
+    });
+  }
+
+  // звездный рейтинг в форме
+  let currentRating = 5;
+  const starElements = document.querySelectorAll('.rating-star');
+  const selectedRatingHidden = document.getElementById('selectedRating');
+  function updateStarsUI(rating) {
+    starElements.forEach(star => {
+      const starVal = parseInt(star.getAttribute('data-rating'));
+      if (starVal <= rating) star.classList.add('active');
+      else star.classList.remove('active');
+    });
+    currentRating = rating;
+    if (selectedRatingHidden) selectedRatingHidden.value = rating;
+  }
+  starElements.forEach(star => {
+    star.addEventListener('click', (e) => {
+      const ratingVal = parseInt(star.getAttribute('data-rating'));
+      updateStarsUI(ratingVal);
+    });
+    star.addEventListener('mouseenter', (e) => {
+      const hoverVal = parseInt(star.getAttribute('data-rating'));
+      starElements.forEach(s => {
+        const sv = parseInt(s.getAttribute('data-rating'));
+        if (sv <= hoverVal) s.style.color = '#f5b342';
+        else s.style.color = '#ddd';
+      });
+    });
+    star.addEventListener('mouseleave', () => {
+      starElements.forEach(s => {
+        const sv = parseInt(s.getAttribute('data-rating'));
+        if (sv <= currentRating) s.style.color = '#f5b342';
+        else s.style.color = '#ddd';
+      });
+    });
+  });
+  updateStarsUI(5);
+
+  // добавление отзыва
+  const submitReviewBtn = document.getElementById('submitReviewBtn');
+  const reviewFeedbackDiv = document.getElementById('reviewFeedback');
+  submitReviewBtn.addEventListener('click', () => {
+    const nameInput = document.getElementById('reviewerName');
+    const reviewTextarea = document.getElementById('reviewText');
+    const name = nameInput.value.trim();
+    const text = reviewTextarea.value.trim();
+    if (!name) {
+      reviewFeedbackDiv.innerHTML = '<div class="success-msg" style="background:#ffe6e5; color:#b13a2e;">Пожалуйста, укажите имя</div>';
+      setTimeout(() => reviewFeedbackDiv.innerHTML = '', 2500);
+      return;
+    }
+    if (!text) {
+      reviewFeedbackDiv.innerHTML = '<div class="success-msg" style="background:#ffe6e5; color:#b13a2e;">Напишите текст отзыва</div>';
+      setTimeout(() => reviewFeedbackDiv.innerHTML = '', 2500);
+      return;
+    }
+    const newReview = {
+      name: name,
+      rating: currentRating,
+      text: text,
+      date: new Date().toLocaleDateString('ru-RU')
+    };
+    reviews.unshift(newReview);
+    saveReviewsToStorage();
+    renderReviews();
+    nameInput.value = '';
+    reviewTextarea.value = '';
+    updateStarsUI(5);
+    reviewFeedbackDiv.innerHTML = '<div class="success-msg" style="background:#e2f3e4; color:#1f6d2f;">Спасибо! Ваш отзыв опубликован 🌟</div>';
+    setTimeout(() => reviewFeedbackDiv.innerHTML = '', 3000);
+  });
+
+  loadReviewsFromStorage();
+</script>
+</body>
+</html>
